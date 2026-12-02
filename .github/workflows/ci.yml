@@ -76,7 +76,7 @@ jobs:
         if: failure()
         run: docker compose logs
       - name: Apagar y borrar todo siempre
-        if: allways()
+        if: always()
         run: docker compose down -v
         
       # TODO: ejecutar npm run coverage
