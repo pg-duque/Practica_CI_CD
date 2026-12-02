@@ -44,12 +44,13 @@ paths:
               required: [title]
               properties:
                 title: { type: string }
+              $ref: '#/components/schemas/EsquemaQueNoExiste' #Referencia inexistente para probar el fallo
       responses:
         '201': { description: Tarea creada }
         '400': { description: Título no válido }
   /tasks/{id}/complete:
     patch:
-      operationId: completeTask
+      operationId: completeTask 
       summary: Marca tarea como completada
       parameters:
         - in: path
