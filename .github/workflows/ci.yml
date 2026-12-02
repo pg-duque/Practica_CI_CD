@@ -50,7 +50,7 @@ jobs:
         with:
           name: coverage-report
           path: coverage/
-  e2e: 
+  e2e:
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -63,7 +63,7 @@ jobs:
       - run: npm ci
       - name: Construir y arrancar el sistema
         env:
-          GIT_SHA: ${{ github.sha }} 
+          GIT_SHA: ${{ github.sha }}
         run: docker compose up -d --build
       - name: esperar a que la version desplegada sea correcta
         run: node scripts/wait-for-version.js http://localhost:3000 "$GITHUB_SHA" 90
@@ -78,7 +78,7 @@ jobs:
       - name: Apagar y borrar todo siempre
         if: always()
         run: docker compose down -v
-        
+
       # TODO: ejecutar npm run coverage
       # TODO: guardar coverage/ usando actions/upload-artifact@v4
       # TODO: que el artefacto se guarde incluso si las pruebas fallan
