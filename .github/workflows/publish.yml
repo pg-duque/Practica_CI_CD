@@ -50,5 +50,5 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ steps.meta.outputs.name }}:latest
-            ${{ steps.meta.outputs.name }}:${{ github.sha }}
+            ${{ steps.image.outputs.name }}:latest
+            ${{ steps.image.outputs.name }}:${{ github.sha }}
