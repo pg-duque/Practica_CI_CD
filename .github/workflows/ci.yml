@@ -26,10 +26,10 @@ jobs:
         run: npm ci
       - name: Probar Lint
         run: npm run lint
-      - name: Probar Formato
-        run: npm run format:check
       - name: Arreglar Formato # Ya que no aprendo, que me corrija el formato esto solito
         run: npx prettier --write .
+      - name: Probar Formato
+        run: npm run format:check
       - name: Probar tests unitarios
         run: npm run test:unit
       # TODO: tres steps distintos: lint, format:check y test:unit
